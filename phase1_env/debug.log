@@ -1,0 +1,162 @@
+=== Phase 1: シミュレーション環境構築 - デバッグログ ===
+開始時刻: 2025-12-06
+---
+✅ king.stl の分析結果:
+  - 初期STLの高さ: 56.00 [mm]
+Traceback (most recent call last):
+  File "/workspace/simulation/phase1_env/analyze_chess_pieces.py", line 54, in <module>
+    king_scale, king_mass = analyze_and_scale(KING_PATH, TARGET_HEIGHT_M)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/simulation/phase1_env/analyze_chess_pieces.py", line 46, in analyze_and_scale
+    print(f"  - 目標高さ: {target_height_m * 1000:.1f} [mm] (MuJoCo単位: {target_height_m:.4f} [m])")
+                           ^^^^^^^^^^^^^^^
+NameError: name 'target_height_m' is not defined. Did you mean: 'target_height'?
+✅ king.stl の分析結果:
+  - 初期STLの高さ: 56.00 [mm]
+  - 目標高さ: 80.0 [mm] (MuJoCo単位: 0.0800 [m])
+  - 最終スケーリング係数 (XMLに記載する値): 0.001429
+  - 推定質量 (mass): 0.03568 [kg]
+  - 推定重心 (COM): [-0.00571429  0.00571429  0.06854639]
+  - 慣性モーメント (Ixx, Iyy, Izz): (1.79e-08, 1.79e-08, 2.77e-09) [kg*m^2]
+
+=== XML更新用パラメータ ===
+KING_SCALE: 0.001429
+KING_MASS: 0.03568
+KING_COM_Z: 0.06855 (Z軸重心)
+--- 物理パラメータ分析結果 ---
+📏 統一スケール係数: 0.001429 (King 56.00mm -> 80.0mm 基準)
+🧱 密度: 1200 kg/m^3
+
+✅ KING    | Mass: 0.03568 kg | COM Z: 0.06855 m
+✅ QUEEN   | Mass: 0.03635 kg | COM Z: 0.06926 m
+✅ BISHOP  | Mass: 0.02710 kg | COM Z: 0.05792 m
+✅ KNIGHT  | Mass: 0.02743 kg | COM Z: 0.05753 m
+✅ ROOK    | Mass: 0.03379 kg | COM Z: 0.06552 m
+✅ PAWN    | Mass: 0.00738 kg | COM Z: 0.05229 m
+
+
+=== 📊 MuJoCo XML設定用テーブル ===
+--------------------------------------------------------------------------------
+UNIFIED SCALE: 0.001429
+--------------------------------------------------------------------------------
+| Piece | mass (kg) | com (x y z) |
+|-------|-----------|-------------|
+| KING  | 0.03568 | -0.0057 0.0057 0.0685 |
+| QUEEN | 0.03635 | -0.0057 0.0057 0.0693 |
+| BISHOP | 0.02710 | -0.0057 0.0057 0.0579 |
+| KNIGHT | 0.02743 | -0.0057 0.0056 0.0575 |
+| ROOK  | 0.03379 | -0.0057 0.0057 0.0655 |
+| PAWN  | 0.00738 | -0.0057 0.0057 0.0523 |
+--------------------------------------------------------------------------------
+--- 物理パラメータ分析結果 ---
+📏 統一スケール係数: 0.001429 (King 56.00mm -> 80.0mm 基準)
+🧱 密度: 1200 kg/m^3
+
+✅ KING    | Mass: 0.03568 kg | COM Z: 0.06855 m
+✅ QUEEN   | Mass: 0.03635 kg | COM Z: 0.06926 m
+✅ BISHOP  | Mass: 0.02710 kg | COM Z: 0.05792 m
+✅ KNIGHT  | Mass: 0.02743 kg | COM Z: 0.05753 m
+✅ ROOK    | Mass: 0.03379 kg | COM Z: 0.06552 m
+✅ PAWN    | Mass: 0.00738 kg | COM Z: 0.05229 m
+
+
+=== 📊 MuJoCo XML設定用テーブル ===
+--------------------------------------------------------------------------------
+UNIFIED SCALE: 0.001429
+--------------------------------------------------------------------------------
+| Piece | mass (kg) | com (x y z) |
+|-------|-----------|-------------|
+| KING  | 0.03568 | -0.0057 0.0057 0.0685 |
+| QUEEN | 0.03635 | -0.0057 0.0057 0.0693 |
+| BISHOP | 0.02710 | -0.0057 0.0057 0.0579 |
+| KNIGHT | 0.02743 | -0.0057 0.0056 0.0575 |
+| ROOK  | 0.03379 | -0.0057 0.0057 0.0655 |
+| PAWN  | 0.00738 | -0.0057 0.0057 0.0523 |
+--------------------------------------------------------------------------------
+--- 物理パラメータ分析結果 ---
+📏 統一スケール係数: 0.001429 (King 56.00mm -> 80.0mm 基準)
+🧱 密度: 1200 kg/m^3
+
+✅ KING    | Mass: 0.03568 kg | COM Z: 0.06855 m
+✅ QUEEN   | Mass: 0.03635 kg | COM Z: 0.06926 m
+✅ BISHOP  | Mass: 0.02710 kg | COM Z: 0.05792 m
+✅ KNIGHT  | Mass: 0.02743 kg | COM Z: 0.05753 m
+✅ ROOK    | Mass: 0.03379 kg | COM Z: 0.06552 m
+✅ PAWN    | Mass: 0.00738 kg | COM Z: 0.05229 m
+
+
+=== 📊 MuJoCo XML設定用テーブル ===
+--------------------------------------------------------------------------------
+UNIFIED SCALE: 0.001429
+--------------------------------------------------------------------------------
+| Piece | mass (kg) | com (x y z) |
+|-------|-----------|-------------|
+| KING  | 0.03568 | -0.0057 0.0057 0.0685 |
+| QUEEN | 0.03635 | -0.0057 0.0057 0.0693 |
+| BISHOP | 0.02710 | -0.0057 0.0057 0.0579 |
+| KNIGHT | 0.02743 | -0.0057 0.0056 0.0575 |
+| ROOK  | 0.03379 | -0.0057 0.0057 0.0655 |
+| PAWN  | 0.00738 | -0.0057 0.0057 0.0523 |
+--------------------------------------------------------------------------------
+python: can't open file '/workspace/simulation/phase1_env/test_so101_render.py': [Errno 2] No such file or directory
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+Traceback (most recent call last):
+  File "/workspace/simulation/phase1_env/test_so101_render.py", line 16, in run_simulation_viewer
+    model = mujoco.MjModel.from_xml_path(XML_PATH)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: XML Error: Error opening file '/workspace/simulation/envs/scenes/so_arm100.xml': No such file or directory
+Element 'include', line 0
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/simulation/phase1_env/test_so101_render.py", line 60, in <module>
+    run_simulation_viewer()
+  File "/workspace/simulation/phase1_env/test_so101_render.py", line 53, in run_simulation_viewer
+    except mujoco.errors.MujocoError as e:
+           ^^^^^^^^^^^^^
+AttributeError: module 'mujoco' has no attribute 'errors'. Did you mean: '_errors'?
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Error opening file '/workspace/simulation/envs/assets/so101/so101_tuned_model/trs_so_arm100/so_arm100.xml': No such file or directory
+Element 'include', line 0
+
+XMLファイル内の参照パスや構造を確認してください。
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Schema violation: unrecognized element
+Element 'gravity', line 7
+
+XMLファイル内の参照パスや構造を確認してください。
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Empty include file 'so101_base.xml'
+Element 'include', line 2
+
+XMLファイル内の参照パスや構造を確認してください。
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Schema violation: unrecognized element
+Element 'gravity', line 7
+
+XMLファイル内の参照パスや構造を確認してください。
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Error opening file '/workspace/simulation/envs/scenes/../assets/so101/so101_tuned_model/trs_so_arm100/so_arm100.xml': No such file or directory
+Element 'include', line 15
+
+XMLファイル内の参照パスや構造を確認してください。
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Schema violation: unrecognized element
+Element 'gravity', line 6
+
+XMLファイル内の参照パスや構造を確認してください。
+--- Phase 1.3: レンダリング/動作テスト ---
+Loading environment: /workspace/simulation/phase1_env/../envs/scenes/so101_chess.xml
+❌ エラーが発生しました: XML Error: Schema violation: unrecognized element
+Element 'gravity', line 6
+
+XMLファイル内の参照パスや構造を確認してください。

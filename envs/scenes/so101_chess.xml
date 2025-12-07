@@ -1,0 +1,82 @@
+<mujoco model="so101_chess_env">
+
+  <compiler angle="radian" balanceinertia="true"/>
+
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+
+  <visual>
+    <headlight ambient=".5 .5 .5" diffuse=".4 .4 .4" specular="0.3 0.3 0.3"/>
+    <map znear="0.001" zfar="50"/>
+  </visual>
+
+  <include file="/workspace/simulation/assets/so101/so101_tuned_model/trs_so_arm100/so_arm100_abs.xml"/>
+  
+  <asset>
+    <texture name="texplane" type="2d" builtin="checker" rgb1="0.5 0.5 0.5" rgb2="0.6 0.6 0.6" width="512" height="512" mark="edge"/>
+    <material name="matplane" texture="texplane" shininess="0.1" specular="0.1" rgba="0.9 0.9 0.9 1"/>
+
+    <mesh name="pawn_mesh" file="/workspace/simulation/assets/chess_pieces/pawn.stl" scale="0.001429 0.001429 0.001429"/>
+    <mesh name="rook_mesh" file="/workspace/simulation/assets/chess_pieces/rook.stl" scale="0.001429 0.001429 0.001429"/>
+    <mesh name="knight_mesh" file="/workspace/simulation/assets/chess_pieces/knight.stl" scale="0.001429 0.001429 0.001429"/>
+    <mesh name="bishop_mesh" file="/workspace/simulation/assets/chess_pieces/bishop.stl" scale="0.001429 0.001429 0.001429"/>
+    <mesh name="queen_mesh" file="/workspace/simulation/assets/chess_pieces/queen.stl" scale="0.001429 0.001429 0.001429"/>
+    <mesh name="king_mesh" file="/workspace/simulation/assets/chess_pieces/king.stl" scale="0.001429 0.001429 0.001429"/>
+
+    <material name="material_chess_board" rgba="0.8 0.8 0.8 1"/>
+    <material name="material_white_piece" rgba="0.9 0.9 0.9 1" shininess="0.1"/>
+    <material name="material_black_piece" rgba="0.2 0.2 0.2 1" shininess="0.1"/>
+  </asset>
+
+  <default>
+    <geom type="mesh" contype="1" conaffinity="1" margin="0.001" friction="1 0.005 0.0001"/>
+  </default>
+  
+  <worldbody>
+    <geom name="ground" type="plane" size="0 0 0.5" material="matplane" pos="0 0 0" zaxis="0 0 1" friction="1 0.005 0.0001"/>
+    
+    <body name="base_link" pos="0 0 0.0">
+      </body>
+    
+    <body name="chessboard_body" pos="0 0.45 0.005" >
+      <geom name="chessboard_viz" type="box" size="0.25 0.25 0.005" rgba="0.3 0.3 0.3 1" contype="1" conaffinity="1"/>
+    </body>
+    
+    <body name="king_1_body" pos="0.20 0.45 0.04">
+      <joint type="free"/>
+      <inertial pos="-0.0057 0.0057 0.0685" mass="0.03568" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="king_1_geom" type="mesh" mesh="king_mesh" material="material_white_piece"/>
+    </body>
+
+    <body name="queen_1_body" pos="0.10 0.45 0.04">
+      <joint type="free"/>
+      <inertial pos="-0.0057 0.0057 0.0693" mass="0.03635" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="queen_1_geom" type="mesh" mesh="queen_mesh" material="material_white_piece"/>
+    </body>
+
+    <body name="bishop_1_body" pos="0.00 0.45 0.04">
+      <joint type="free"/>
+      <inertial pos="-0.0057 0.0057 0.0579" mass="0.02710" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="bishop_1_geom" type="mesh" mesh="bishop_mesh" material="material_white_piece"/>
+    </body>
+
+    <body name="knight_1_body" pos="-0.10 0.45 0.04">
+      <joint type="free"/>
+      <inertial pos="-0.0057 0.0056 0.0575" mass="0.02743" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="knight_1_geom" type="mesh" mesh="knight_mesh" material="material_white_piece"/>
+    </body>
+
+    <body name="rook_1_body" pos="-0.20 0.45 0.04">
+      <joint type="free"/>
+      <inertial pos="-0.0057 0.0057 0.0655" mass="0.03379" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="rook_1_geom" type="mesh" mesh="rook_mesh" material="material_white_piece"/>
+    </body>
+
+    <body name="pawn_1_body" pos="-0.20 0.35 0.04">
+      <joint type="free"/>
+      <inertial pos="-0.0057 0.0057 0.0523" mass="0.00738" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="pawn_1_geom" type="mesh" mesh="pawn_mesh" material="material_white_piece"/>
+    </body>
+
+  </worldbody>
+  
+</mujoco>

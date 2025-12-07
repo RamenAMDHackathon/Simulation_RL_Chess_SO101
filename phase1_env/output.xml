@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chessSet>
+  <piece type="king" color="white">
+    <height>95</height>
+    <baseRadius>20</baseRadius>
+  </piece>
+  <piece type="queen" color="black">
+    <height>85</height>
+    <baseRadius>19</baseRadius>
+  </piece>
+</chessSet>
